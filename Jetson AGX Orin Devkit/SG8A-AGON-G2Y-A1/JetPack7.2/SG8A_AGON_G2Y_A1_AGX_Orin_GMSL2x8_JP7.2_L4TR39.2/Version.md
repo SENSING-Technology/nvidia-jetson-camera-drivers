@@ -1,7 +1,7 @@
 #### 20261104 ####
 
 1. sgx-yuv-gmsl2.ko supports the following cameras:
-    
+   
         SG1Z2AESH
         SN2M4EFGD
         SG2-IMX390C-5200-G2-Hxxx
@@ -17,12 +17,12 @@
         SG8-ISX028-G2G-Hxxx
         DMSBBFAN
         OMSBDAAN-AA
-        
+    
 
 
 
 2. sgcam-gmsl2.ko supports heterogeneous camera connections，supports the following cameras:
-    
+   
         SN2M4EFGD
         SG2-IMX390C-5200-G2-Hxxx
         SG2-AR0233-5200-G-Hxxx
@@ -41,10 +41,10 @@
         SDV11NM1
         SG8-OX08DC-5300-G2G-Hxxx
         SG3S11AFxK
-        
+    
+#### 20261130 ####
 
-
-
+​	1.sgx-yuv-gmsl2.ko add SG1S-OX01GC-G1G-Hxxx driver,The usage method is the same as that of the SG1Z2AESH camera.
 
 
 

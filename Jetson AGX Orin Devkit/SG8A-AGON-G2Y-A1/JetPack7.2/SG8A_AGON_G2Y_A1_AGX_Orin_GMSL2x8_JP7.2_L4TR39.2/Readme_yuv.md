@@ -49,6 +49,9 @@
 
    * SG1Z2AESH
       * support max 8 cameras to bring up at the same time
+	  
+   * SG1S-OX01GC-G1G-Hxxx
+      * support max 8 cameras to bring up at the same time
 
 #### Quick Bring Up
 
