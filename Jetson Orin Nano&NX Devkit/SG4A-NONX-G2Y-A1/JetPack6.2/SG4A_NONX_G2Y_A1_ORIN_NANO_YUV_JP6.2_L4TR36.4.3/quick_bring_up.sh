@@ -28,7 +28,8 @@ camera_array=([0]=1920x1080
 		[4]=1280x720
 		[5]=3840x2160-ISX028
 		[6]=1600x1300
-		[7]=1920x1200)
+		[7]=1920x1200
+		[8]=1280x960)
 		
 
 cd $PWD/ko
@@ -64,6 +65,7 @@ echo 4:${camera_array[4]}
 echo 5:${camera_array[5]}
 echo 6:${camera_array[6]}
 echo 7:${camera_array[7]}
+echo 8:${camera_array[8]}
 read index
 
 string=(`echo ${camera_array[index]} | sed 's/-.*//' | tr 'x' ' '`)

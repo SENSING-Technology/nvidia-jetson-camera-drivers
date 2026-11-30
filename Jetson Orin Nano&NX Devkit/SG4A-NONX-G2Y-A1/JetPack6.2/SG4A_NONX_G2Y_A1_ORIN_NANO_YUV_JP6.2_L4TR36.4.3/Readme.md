@@ -7,39 +7,54 @@
 * SG2-AR0144-8310-GMSL-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG2-AR0231-0202-GMSL-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG2-IMX390C-5200-G2A-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG2-AR0233-5200-G2A-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG2-OX03CC-5200-GMSL2F-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG3-ISX031C-GMSL2-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG3S-ISX031C-GMSL2F-Hxxx
 
   * support max 4 cameras to light up at the same time
+  
 * SG5-IMX490C-5300-GMSL2-Hxxx
 
   * support max 3 cameras to light up at the same time
+  
 * SG8S-AR0820C-5300-G2A-Hxxx
 
   * support max 2 cameras to light up at the same time
+  
 * SG8-OX08BC-5300-GMSL2-Hxxx
 
   * support max 2 cameras to light up at the same time
+  
 * SG8-ISX028C-G2G-Hxxx
 
   * support max 1 cameras to light up at the same time
   
 * SG2-AR0234C-5200-G2G-Hxxx
+  
   * support max 4 cameras to light up at the same time
+  
+* SG1S-OX01GC-G1G-Hxxx
+
+    * support max 4 cameras to light up at the same time
 
 #### Quick Bring Up
 
@@ -48,17 +63,20 @@
    ```
    /home/nvidia/SG4A_NONX_G2Y_A1_ORIN_NANO_YUV_JP6.2_L4TR36.4.3
    ```
+   
 2. Enter the driver directory
 
    ```
    cd SG4A_NONX_G2Y_A1_ORIN_NANO_YUV_JP6.2_L4TR36.4.3
    ```
+   
 3. Grant execute permissions to all scripts, then run the "install.sh" script
 
    ```
    chmod a+x *.sh
    ./install.sh
    ```
+   
 4. Use the "sudo /opt/nvidia/jetson-io/jetson-io.py" command to select the corresponding device
 
    ```
@@ -70,11 +88,13 @@
    4.select "Save pin changes"
    5.select "Save and reboot to reconfigure pins"
    ```
+   
 5. If step four cannot be executed, you can manually modify the extlinux.conf file to apply the device tree.
 
    ```
    sudo vi /boot/extlinux/extlinux.conf
    ```
+   
 6. Modify the file to the following content, then reboot.
 
    ```
@@ -116,6 +136,7 @@
          APPEND ${cbootargs} root=PARTUUID=1171a64d-f038-4b7a-91a9-cb3d448d880c rw rootwait rootfstype=ext4 mminit_loglevel=4 console=ttyTCU0,115200 firmware_class.path=/etc/firmware fbcon=map:0 nospectre_bhb video=efifb:off console=tty0
          OVERLAYS /boot/tegra234-camera-yuv-gmslx4-overlay.dtbo
    ```
+   
 7. After the device reboots, install v4l-utils plugins, then enter the driver directory and run the script "quick_bring_up.sh".
 
    ```
@@ -123,6 +144,7 @@
    sudo apt-get install v4l-utils
    sudo ./quick_bring_up.sh
    ```
+   
 8. You can configure the serializer type for each camera, then select Bring up one camera
 
    ```
@@ -146,13 +168,22 @@
    5:3840x2160-ISX028
    6:1600x1300
    7:1920x1200
+   8:1280x960
    0
    ```
+   
 9. If you want to use the external trigger synchronization mode, you need to run the "camera_fsync_set.sh" script after starting the camera.  
 
    ```
    ./camera_fsync_set.sh
    ```
+   
+   If you are using a GMSL1 camera SG1S-OX01GC-G1G-Hxxx, Then you can only run the following script.
+   
+   ```
+   ./gmsl1_camera_fsync_set.sh
+   ```
+   
 10. The external trigger signal is input through the "CN2" port on the adapter board.
 
 #### Integration with SENSING Driver Source Code

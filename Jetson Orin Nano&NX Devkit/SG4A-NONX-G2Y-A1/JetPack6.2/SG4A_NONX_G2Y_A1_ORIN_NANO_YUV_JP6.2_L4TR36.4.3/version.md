@@ -3,3 +3,8 @@
 
 20251211: 
 1. adapt ISX028
+
+20261130：
+
+​	1. add SG1A-OX01GC-G1G-HXXX
+
