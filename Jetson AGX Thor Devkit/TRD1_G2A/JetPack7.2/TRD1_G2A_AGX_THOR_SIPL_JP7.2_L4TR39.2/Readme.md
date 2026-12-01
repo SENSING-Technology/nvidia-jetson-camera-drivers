@@ -10,8 +10,11 @@
 * SG3-OX03H10C-G2F-Hxxx (Monocular, RAW)
   * support max 8 cameras to bring up at the same time
 
-* SHW3G (Monocular, RAW)
+* SHW3G (Monocular, RAW, 30fps)
   * support max 8 cameras to bring up at the same time
+  
+* SHW3G (Monocular, RAW, 60fps)
+  * support max 4 cameras to bring up at the same time
 
 * SHW5G (Monocular, RAW)
   * support max 8 cameras to bring up at the same time
@@ -65,11 +68,14 @@
    * SG5-IMX490C-5300-GMSL2-Hxxx
       * support max 6 cameras to bring up at the same time
 
+   * OMSBDAAN-AA
+      * support max 6 cameras to bring up at the same time
+
    * SG8S-AR0820C-5300-G2A-Hxxx
       * support max 4 cameras to bring up at the same time
 
    * SG8-OX08DC-5300-G2G-Hxxx
-      * support max 4 cameras to bring up at the same time  
+      * support max 4 cameras to bring up at the same time
 
    * SG8-ISX028C-G2G-Hxxx
       * support max 2 cameras to bring up at the same time
@@ -120,18 +126,22 @@
    5.1 For SG8-OX08DC-G2G-Hxxx Camera Module
 
    [How to bring up SG8-OX08DC-G2G Camera Module](docs/sg8_ox08dc_g2g.md)
+
    
    5.2 For SG3-OX03H10C-G2F-Hxxx Camera Module
 
    [How to bring up SG3-OX03H10C-G2F Camera Module](docs/sg3_ox03h10c_g2f.md)
 
+
    5.3 For SHW3G Camera Module
 
    [How to bring up SHW3G Camera Module](docs/shw3g.md)
 
+
    5.4 For SHW5G Camera Module
 
    [How to bring up SHW5G Camera Module](docs/shw5g.md)
+   
 
    5.5 For SHF5G Camera Module
 
@@ -233,7 +243,7 @@
    PIN 6: GND
    ```
 
-   For the SWH3G module, an additional 81kHz PWM signal is required on PIN4 (CAM-FSYNC4, for CAM0 to CAM3) and PIN2 (CAM-FSYNC2, for CAM4 to CAM7).
+   For the SWH3G(30fps) module, an additional 81kHz PWM signal is required on PIN4 (CAM-FSYNC4, for CAM0 to CAM3) and PIN2 (CAM-FSYNC2, for CAM4 to CAM7).
 
    ```
    CAM-FSYNC4 pin and CAM-FSYNC2 Pin Trigger Signal Parameters:
@@ -241,6 +251,20 @@
    Amplitude: 3.3V
    Bias: 1.6V
    Duty Cycle: 90%
+   
+   PIN 6: GND
+   ```
+
+   For the SWH3G(60fps) module, an additional 148.74kHz PWM signal is required on PIN4 (CAM-FSYNC4, for CAM0 to CAM3) and PIN2 (CAM-FSYNC2, for CAM4 to CAM7).
+
+   ```
+   CAM-FSYNC4 pin and CAM-FSYNC2 Pin Trigger Signal Parameters:
+   Frequency: 148.74kHz
+   Amplitude: 3.3V
+   Bias: 1.6V
+   Duty Cycle: 80%
+   
+   PIN 6: GND
    ```
 
 

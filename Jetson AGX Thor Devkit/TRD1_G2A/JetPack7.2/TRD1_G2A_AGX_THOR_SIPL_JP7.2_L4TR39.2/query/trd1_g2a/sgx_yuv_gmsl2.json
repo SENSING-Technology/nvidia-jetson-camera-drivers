@@ -152,42 +152,42 @@
             "description": "SGX-YUV-GMSL 4 cameras: 4x CSI-AB + 4x CSI-CD",
             "cameraModules": [
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M_2592x1944",
                     "linkIndex": 0,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 1,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 2,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 3,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 0,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 1,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 2,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_2M",
+                    "name": "SGX_YUV_GMSL2_5M",
                     "linkIndex": 3,
                     "transportIndex": 0
                 }
@@ -326,6 +326,46 @@
 			}
 		},
 		{
+			"name": "SGX_YUV_GMSL2_5M_2592x1944",
+			"type": "GMSL",
+			"description": "SGX-YUV-GMSL single module definition (GW5 YUV sensor 2592x1944)",
+			"moduleDriverName": "SGX_YUV_GMSL2",
+			"serInfo": {
+				"name": "MAX96717",
+				"i2cAddress": "0x40"
+			},
+			"linkMode": "LINK_MODE_GMSL2_6GBPS",
+			"fsyncMode": "osc_manual",
+			"mipiSettings": {
+				"dphyRate": 2500000,
+				"phyMode": "dphy"
+			},
+			"sensorInfo": [
+				{
+					"name": "GW5",
+					"description": "GW5 YUV Sensor (UYVY 2592x1944 @ 30fps)",
+					"i2cAddress": "0x6D",
+					"numContext": 1,
+					"virtualChannels": [
+						{
+							"cfa": "uyvy",
+							"embeddedTopLines": 0,
+							"embeddedBottomLines": 0,
+							"inputFormat": "yuv422",
+							"width": 2592,
+							"height": 1944,
+							"fps": 30.0,
+							"isEmbeddedDataTypeEnabled": false
+						}
+					]
+				}
+			],
+			"eepromInfo": {
+				"name": "BR24H128",
+				"i2cAddress": "0x51"
+			}
+		},
+		{
 			"name": "SGX_YUV_GMSL2_3M",
 			"type": "GMSL",
 			"description": "SGX-YUV-GMSL single module definition (GW5 YUV sensor 1920x1536)",
@@ -407,6 +447,46 @@
 				"i2cAddress": "0x40"
 			},
 			"linkMode": "LINK_MODE_GMSL2_6GBPS",
+			"fsyncMode": "osc_manual",
+			"mipiSettings": {
+				"dphyRate": 2500000,
+				"phyMode": "dphy"
+			},
+			"sensorInfo": [
+				{
+					"name": "GW5",
+					"description": "GW5 YUV Sensor (UYVY 1920x1080 @ 30fps)",
+					"i2cAddress": "0x6D",
+					"numContext": 1,
+					"virtualChannels": [
+						{
+							"cfa": "uyvy",
+							"embeddedTopLines": 0,
+							"embeddedBottomLines": 0,
+							"inputFormat": "yuv422",
+							"width": 1920,
+							"height": 1080,
+							"fps": 30.0,
+							"isEmbeddedDataTypeEnabled": false
+						}
+					]
+				}
+			],
+			"eepromInfo": {
+				"name": "BR24H128",
+				"i2cAddress": "0x51"
+			}
+		},
+		{
+			"name": "SGX_YUV_GMSL2_2M_3G",
+			"type": "GMSL",
+			"description": "SGX-YUV-GMSL single module definition (GW5 YUV sensor 1920x1080)",
+			"moduleDriverName": "SGX_YUV_GMSL2",
+			"serInfo": {
+				"name": "MAX96717",
+				"i2cAddress": "0x40"
+			},
+			"linkMode": "LINK_MODE_GMSL2_3GBPS",
 			"fsyncMode": "osc_manual",
 			"mipiSettings": {
 				"dphyRate": 2500000,

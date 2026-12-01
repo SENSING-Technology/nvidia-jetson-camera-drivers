@@ -13,6 +13,7 @@
     | `SG3-ISX031C-GMSL2F-Hxxx` | 3G | 1920x1536 |
 	| `SG3S11AFxK` | 3G | 1920x1536 |
     | `SG5-IMX490C-5300-GMSL2-Hxxx` | 6G | 2880x1860 |
+    | `OMSBDAAN-AA` | 6G | 2592x1944 |
     | `SG8S-AR0820C-5300-G2A-Hxxx` | 6G | 3840x2160 |
     | `SG8-OX08DC-5300-G2G-Hxxx` | 6G | 3840x2160 |
     | `SG8-ISX028C-G2G-Hxxx` | 6G | 3840x2160 |
@@ -27,9 +28,11 @@
     **Parameter Mapping:**
     * `SGX_YUV_GMSL2_1M_3G`: 1280x960 resolution, 3G mode
     * `SGX_YUV_GMSL2_2M`: 1920x1080 resolution, 6G mode
+    * `SGX_YUV_GMSL2_2M_3G`: 1920x1080 resolution, 3G mode
     * `SGX_YUV_GMSL2_3M`: 1920x1536 resolution, 6G mode
     * `SGX_YUV_GMSL2_3M_3G`: 1920x1536 resolution, 3G mode
     * `SGX_YUV_GMSL2_5M`: 2880x1860 resolution, 6G mode
+    * `SGX_YUV_GMSL2_5M_2592x1944`: 2592x1944 resolution, 6G mode
     * `SGX_YUV_GMSL2_8M`: 3840x2160 resolution, 6G mode
     * `SGX_YUV_GMSL2_1920x1200`: 1920X1200 resolution, 6G mode
     * `SGX_YUV_GMSL2_ISX028C`: 3840x2160 resolution, 6G mode, only for SG8-ISX028C-G2G-Hxxx
