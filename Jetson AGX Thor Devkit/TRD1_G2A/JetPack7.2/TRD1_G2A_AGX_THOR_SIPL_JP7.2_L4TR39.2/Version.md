@@ -1,10 +1,14 @@
-###### 20261201 ######
+###### 20261203 ######
 
 1. Added support for OMSBDAAN-AA * 6 camera modules.
+2. Added support for OMSBDAAN-AB * 2 camera modules.
 
 ###### 20261127 ######
 
 1. Added support for SHW3G * 4 camera modules (2064×1552@60fps).
+2. Added support for S36A camera modules (1920×1536@30fps / 1920×1080@30fps).
+3. Added support for S56D camera modules.
+3. Added support for M3A camera modules.
 
 ###### 20261125 ######
 

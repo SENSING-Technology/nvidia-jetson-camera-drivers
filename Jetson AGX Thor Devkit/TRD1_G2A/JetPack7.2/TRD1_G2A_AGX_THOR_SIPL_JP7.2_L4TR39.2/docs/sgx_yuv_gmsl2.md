@@ -9,6 +9,7 @@
     | `SHF2GY` | 6G | 1920x1200 |
     | `SHF3L` | 6G | 1920x1536 |
     | `SHF3H` | 6G | 1920x1536 |
+    | `M3A` | 6G | 1920x1536 |
     | `SG3-ISX031C-GMSL2-Hxxx` | 6G | 1920x1536 |
     | `SG3-ISX031C-GMSL2F-Hxxx` | 3G | 1920x1536 |
 	| `SG3S11AFxK` | 3G | 1920x1536 |
