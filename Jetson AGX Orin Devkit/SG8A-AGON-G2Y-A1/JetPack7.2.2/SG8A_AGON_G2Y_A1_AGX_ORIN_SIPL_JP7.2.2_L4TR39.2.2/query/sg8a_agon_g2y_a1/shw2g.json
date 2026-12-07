@@ -1,0 +1,374 @@
+{
+    "deserializers": [
+        {
+            "name": "MAX96712_Fusa_nv_AB",
+            "description": "Maxim MAX96712 GMSL2 Deserializer - CSI-AB",
+            "i2cAddress": "0x29"
+        },
+        {
+            "name": "MAX96712_Fusa_nv_CD",
+            "description": "Maxim MAX96712 GMSL2 Deserializer - CSI-CD",
+            "i2cAddress": "0x2d"
+        }
+    ],
+    "serializers": [
+        {
+            "name": "MAX96717F",
+            "description": "MAX96717F, verified ID 0xC8 revision 0x06, GMSL2 3Gbps",
+            "i2cAddress": "0x40",
+            "useCDIv2API": true
+        }
+    ],
+    "imageSensors": [
+        {
+            "name": "AR0234",
+            "description": "AR0234 RAW10 1920x1200; user-supplied setting; hardware validation pending",
+            "i2cAddress": "0x10",
+            "numContext": 1,
+            "virtualChannels": [
+                {
+                    "cfa": "grbg",
+                    "embeddedTopLines": 2,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "raw10",
+                    "width": 1920,
+                    "height": 1200,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                },
+                {
+                    "cfa": "grbg",
+                    "embeddedTopLines": 2,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "raw10",
+                    "width": 1920,
+                    "height": 1200,
+                    "fps": 60.0,
+                    "isEmbeddedDataTypeEnabled": true
+                }
+            ],
+            "isTriggerModeEnabled": false,
+            "isTPGEnabled": false,
+            "useCDIv2API": true
+        }
+    ],
+    "platformTransportSettings": [
+        {
+            "name": "jetson-orin",
+            "description": "Orin - Jetson AGX Orin Devkit (p3701)",
+            "boardIdPrefix": "p3701",
+            "enableMasks": [
+                "0x0101",
+                "0x0101"
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-orin_GH",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-GH with external MAX96712",
+                    "csiPort": "csi-gh",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 9043968
+                        }
+                    },
+                    "i2cDevice": 10,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                },
+                {
+                    "name": "transportSettings_jetson-orin_CD",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-CD with external MAX96712",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 3211264
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        }
+    ],
+    "cameraConfigs": [
+        {
+            "name": "SHW2G_1920X1200_30FPS",
+            "type": "GMSL",
+            "description": "SHW2G AR0234 RAW10 1920x1200: CAM2 capture validated 2026-11-26; MAX96717F 3Gbps; native sensor 0x10",
+            "moduleDriverName": "SHW2G",
+            "serInfo": {
+                "name": "MAX96717F",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_3GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "AR0234",
+                    "description": "AR0234 RAW10 1920x1200; user-supplied setting; hardware validation pending",
+                    "i2cAddress": "0x10",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "grbg",
+                            "embeddedTopLines": 2,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "raw10",
+                            "width": 1920,
+                            "height": 1200,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x50"
+            }
+        },
+        {
+            "name": "SHW2G_8CH_30FPS",
+            "type": "GMSL",
+            "description": "SHW2G AR0234 RAW10 1920x1200 30fps; free-running; hardware validation pending",
+            "cameraModules": [
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-orin_GH",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-GH with external MAX96712",
+                    "csiPort": "csi-gh",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 9043968
+                        }
+                    },
+                    "i2cDevice": 10,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-orin_CD",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-CD with external MAX96712",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 3211264
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "SHW2G_8CH_60FPS",
+            "type": "GMSL",
+            "description": "SHW2G AR0234 RAW10 1920x1200 60fps target, supplied INI; free-running",
+            "cameraModules": [
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "SHW2G_1920X1200_60FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-orin_GH",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-GH with external MAX96712",
+                    "csiPort": "csi-gh",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 9043968
+                        }
+                    },
+                    "i2cDevice": 10,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-orin_CD",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-CD with external MAX96712",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 3211264
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "SHW2G_1920X1200_60FPS",
+            "type": "GMSL",
+            "description": "SHW2G AR0234 RAW10 1920x1200: CAM2 capture validated 2026-11-26; MAX96717F 3Gbps; native sensor 0x10",
+            "moduleDriverName": "SHW2G",
+            "serInfo": {
+                "name": "MAX96717F",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_3GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "AR0234",
+                    "description": "AR0234 RAW10 1920x1200; user-supplied setting; hardware validation pending",
+                    "i2cAddress": "0x10",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "grbg",
+                            "embeddedTopLines": 2,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "raw10",
+                            "width": 1920,
+                            "height": 1200,
+                            "fps": 60.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x50"
+            }
+        }
+    ]
+}

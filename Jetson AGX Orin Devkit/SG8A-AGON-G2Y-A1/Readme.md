@@ -5,6 +5,9 @@
 * Jetpack 5.1.2
 * Jetpack 6.2
 * Jetpack 6.2.1
+* Jetpack 7.2
+* Jetpack 7.2.1
+* Jetpack 7.2.2
 
 #### Hardware Connect
 
@@ -15,34 +18,41 @@
 
 * SG8A-AGON-G2Y-A1 adapt board need to be powered by 12V.
 
-#### Camera Version Support
+#### Camera Support List
 
-| Type | Camera                      | Jetpack 5.1.2 | Jetpack 6.2   | Jetpack 6.2.1 |
-| ---- | --------------------------- | ------------- | ------------- | ------------- |
-| YUV  | SG1-OX01F10C-GMSL-Hxxx      | \             | \             | \             |
-| YUV  | SG1S-OX01F10C-G1G-Hxxx      | \             | \             | \             |
-| YUV  | SG2-AR0231C-0202-GMSL-Hxxx  | \             | \             | \             |
-| YUV  | SG2-AR0233C-5200-G2A-Hxxx   | YES           | YES           | YES           |
-| YUV  | SG2-IMX390C-5200-G2A-Hxxx   | YES           | YES           | YES           |
-| YUV  | SG2-OX03CC-5200-GMSL2F-Hxxx | YES           | YES           | YES           |
-| YUV  | SG3S-ISX031C-GMSL2-Hxxx     | YES           | YES           | YES           |
-| YUV  | SG3S-ISX031C-GMSL2F-Hxxx    | YES           | YES           | YES           |
-| YUV  | SG3S-OX03JC-G2F-Hxxx        | \             | \             | YES           |
-| YUV  | SG5-IMX490C-5300-GMSL2-Hxxx | YES           | YES           | YES           |
-| YUV  | OMSBDAAN                    | \             | YES           | YES           |
-| YUV  | DMSBBFAN                    | \             | YES           | YES           |
-| YUV  | SG8S-AR0820C-5300-G2A-Hxxx  | YES           | YES           | YES           |
-| YUV  | SG8-OX08BC-5300-GMSL2-Hxxx  | YES           | YES           | YES           |
-| YUV  | SG8-ISX028C-G2G-Hxxx        | \             | YES           | YES           |
-| YUV  | RedFox-D3GN                 | \             | YES           | \             |
-| YUV  | SH3-S11A60-G2A-Hxxx         | \             | YES           | \             |
-| YUV  | SN2M4EFGD                   | \             | YES           | \             |
-| YUV  | SG1Z2AESH                   | \             | YES           | \             |
-| YUV  | SG8-OX08DC-5300-GMSL2-Hxxx  | \             | YES           | YES           |
-| YUV  | SG3S11AFSK                  | \             | YES           | YES           |
-| RAW  | SG8-IMX728C-G2G-Hxxx        | \             | \             | YES           |
-| RAW  | SDV11NM1                    | \             | YES           | \             |
-| RAW  | SHW3G                       | \             | YES           | \             |
+| Type | Camera                      | Jetpack 5.1.2 | Jetpack 6.2   | Jetpack 6.2.1 |  Jetpack 7.2 SIPL  | Jetpack 7.2.2 SIPL |
+| ---- | --------------------------- | ------------- | ------------- | ------------- | ------------------ | ------------------ |
+| YUV  | SG2-AR0233C-5200-G2A-Hxxx   | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG2-IMX390C-5200-G2A-Hxxx   | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG2-OX03CC-5200-GMSL2F-Hxxx | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG3S-ISX031C-GMSL2-Hxxx     | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG3S-ISX031C-GMSL2F-Hxxx    | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG3S-OX03JC-G2F-Hxxx        | \             | \             | YES           | YES                | YES                |
+| YUV  | SG5-IMX490C-5300-GMSL2-Hxxx | YES           | YES           | YES           | YES                | YES                |
+| YUV  | OMSBDAAN                    | \             | YES           | YES           | \                  | \                  |
+| YUV  | DMSBBFAN                    | \             | YES           | YES           | \                  | \                  |
+| YUV  | SG8S-AR0820C-5300-G2A-Hxxx  | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG8-OX08BC-5300-GMSL2-Hxxx  | YES           | YES           | YES           | YES                | YES                |
+| YUV  | SG8-ISX028C-G2G-Hxxx        | \             | YES           | YES           | YES                | YES                |
+| YUV  | RedFox-D3GN                 | \             | YES           | \             | \                  | \                  |
+| YUV  | SH3-S11A60-G2A-Hxxx         | \             | YES           | \             | \                  | \                  |
+| YUV  | SN2M4EFGD                   | \             | YES           | \             | \                  | \                  |
+| YUV  | SG1Z2AESH                   | \             | YES           | \             | \                  | \                  |
+| YUV  | SG8-OX08DC-5300-GMSL2-Hxxx  | \             | YES           | YES           | YES                | YES                |
+| YUV  | SG3S11AFxK                  | \             | YES           | YES           | YES                | YES                |
+| YUV  | SHF2GY                      | \             | \             | \             | YES                | YES                |
+| YUV  | SHF3L                       | \             | \             | \             | YES                | YES                |
+| YUV  | SHF3H                       | \             | \             | \             | YES                | YES                |
+| RAW  | SG8-IMX728C-G2G-Hxxx        | \             | \             | YES           | \                  | \                  |
+| RAW  | SDV11NM1                    | \             | YES           | \             | \                  | \                  |
+| RAW  | SHW3G                       | \             | YES           | \             | YES                | YES                |
+| RAW  | SHF2G/SHW2G                 | \             | \             | \             | YES                | YES                |
+| RAW  | SDT2BC01                    | \             | \             | \             | YES                | YES                |
+| RAW  | Astra S36                   | \             | \             | \             | YES                | YES                |
+| RAW  | SG8-OX08DC-G2G              | \             | \             | \             | YES                | YES                |
+| RAW  | SG3-OX03H10C-G2F            | \             | \             | \             | YES                | YES                |
+| RAW  | SHW5G                       | \             | \             | \             | YES                | YES                |
+| RAW  | Astra S56/S56C              | \             | \             | \             | YES                | YES                |
 
 
 #### Camera Mapping
