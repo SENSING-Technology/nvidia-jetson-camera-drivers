@@ -64,7 +64,7 @@ SYF2G                                Monocular       1920*1200U    30fps        
     ```  
    ![alt text](picture/image-cn.jpg)
 
-   SG8A-AGON-G2Y-A1 adapt board needs to be powered by 12V.
+   SG8A-AGTH-G2Y-A1 adapt board needs to be powered by 12V.
 3. Copy the driver package to the working directory of the Jetson device, such as "/home/nvidia"
 
    ```
