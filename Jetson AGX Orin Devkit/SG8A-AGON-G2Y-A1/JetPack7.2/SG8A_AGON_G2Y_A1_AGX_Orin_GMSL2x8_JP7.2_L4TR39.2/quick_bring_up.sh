@@ -159,7 +159,7 @@ fi
 # ---------------------------------------------------------
 # Camera Selection
 # ---------------------------------------------------------
-echo "0 : SG1Z2AESH(GMSL1)"
+echo "0 : SG1Z2AESH(GMSL1)/SG1S-OX01GC-G1G-Hxxx"
 echo "1 : SN2M4EFGD(3G)"
 echo "2 : SG2-IMX390C-5200-G2-Hxxx"
 echo "3 : SG2-AR0233-5200-G-Hxxx"

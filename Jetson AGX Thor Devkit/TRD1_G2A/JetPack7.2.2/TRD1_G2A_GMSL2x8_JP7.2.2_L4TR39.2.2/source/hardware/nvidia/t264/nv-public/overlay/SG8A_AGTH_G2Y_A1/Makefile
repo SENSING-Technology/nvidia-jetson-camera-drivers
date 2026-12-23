@@ -21,6 +21,8 @@ dtbo-y += sgcam/tegra264-camera-sgcam-shw5gx8-overlay.dtbo
 dtbo-y += sgcam/tegra264-camera-sgcam-yuv-gmsl2x8-overlay.dtbo
 dtbo-y += sgcam/tegra264-camera-sgcam-sdt2bco1x4-overlay.dtbo
 dtbo-y += sgcam/tegra264-camera-sgcam-s56yx4-overlay.dtbo
+else ifdef SGX_YUV_GMSL2
+	dtbo-y += tegra264-camera-sgcam-yuv-gmslx8-overlay.dtbo
 endif
 endif
 

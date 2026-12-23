@@ -18,6 +18,7 @@ SG3S11AFLK                           Monocular       1920*1536U    30fps        
 SYF3L                                Monocular       1920*1536U    30fps           UYVY            3Gbps          mfp7              8
 SHW3H                                Monocular       1920*1536U    60fps           UYVY            6Gbps          mfp7              4
 SHF3L                                Monocular       1920*1536U    30fps           UYVY            6Gbps          mfp7              8
+M3A                                  Monocular       1920*1536U    30fps           UYVY            6Gbps          mfp7              8
 Astra  S36 or S36A                   Stereo          1920*1536U    30fps           UYVY            6Gbps          mfp7              4
 SHW5G                                Monocular       2064*1552U    30fps           RAW10           6Gbps          mfp7              6
 SG8-IMX728C-G2G-Hxxx                 Monocular       2880*1860U    30fps           RAW12           6Gbps          mfp7              4
@@ -250,7 +251,7 @@ SYF2G                                Monocular       1920*1200U    30fps        
 
    SG2-AR0233-5200-G2A-Hxxx, SG2-IMX390C-5200-G2A-Hxxx, SG2-ISX021C-G2F-H120KA, S56Y: sensor_mode=0
 
-   SG3S-ISX031C-GMSL2F-Hxxx, SG3S-ISX031C-GMSL2-Hxxx, SG3S11AFLK, SYF3L, SHF3L, SHW3H: sensor_mode=1 (If you need to parse the EMB, sensor-mode=2 is required)
+   SG3S-ISX031C-GMSL2F-Hxxx, SG3S-ISX031C-GMSL2-Hxxx, M3A,  SG3S11AFLK, SYF3L, SHF3L, SHW3H: sensor_mode=1 (If you need to parse the EMB, sensor-mode=2 is required)
 
    SG5-IMX490C-5300-GMSL2-Hxxx: sensor_mode=3
 
