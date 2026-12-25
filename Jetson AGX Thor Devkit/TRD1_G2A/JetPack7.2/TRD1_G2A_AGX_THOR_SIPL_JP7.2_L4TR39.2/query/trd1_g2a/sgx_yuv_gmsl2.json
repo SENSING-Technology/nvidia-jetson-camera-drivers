@@ -69,13 +69,13 @@
 			"virtualChannels": [
 				{
 					"cfa": "uyvy",
-					"embeddedTopLines": 0,
+					"embeddedTopLines": 1,
 					"embeddedBottomLines": 0,
 					"inputFormat": "yuv422",
 					"width": 3840,
 					"height": 2160,
 					"fps": 30.0,
-					"isEmbeddedDataTypeEnabled": false
+					"isEmbeddedDataTypeEnabled": true
 				}
 			],
 			"isTriggerModeEnabled": false,
@@ -152,42 +152,42 @@
             "description": "SGX-YUV-GMSL 4 cameras: 4x CSI-AB + 4x CSI-CD",
             "cameraModules": [
                 {
-                    "name": "SGX_YUV_GMSL2_5M_2592x1944",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 0,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_3M_3G",
                     "linkIndex": 1,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 2,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 3,
                     "transportIndex": 1
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 0,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 1,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 2,
                     "transportIndex": 0
                 },
                 {
-                    "name": "SGX_YUV_GMSL2_5M",
+                    "name": "SGX_YUV_GMSL2_2M",
                     "linkIndex": 3,
                     "transportIndex": 0
                 }
@@ -618,13 +618,13 @@
 					"virtualChannels": [
 						{
 							"cfa": "uyvy",
-							"embeddedTopLines": 0,
+							"embeddedTopLines": 1,
 							"embeddedBottomLines": 0,
 							"inputFormat": "yuv422",
 							"width": 3840,
 							"height": 2160,
 							"fps": 30.0,
-							"isEmbeddedDataTypeEnabled": false
+							"isEmbeddedDataTypeEnabled": true
 						}
 					]
 				}

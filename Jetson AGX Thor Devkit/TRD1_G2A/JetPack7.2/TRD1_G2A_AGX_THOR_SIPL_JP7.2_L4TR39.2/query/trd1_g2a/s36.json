@@ -39,13 +39,13 @@
             "virtualChannels": [
                 {
                     "cfa": "uyvy",
-                    "embeddedTopLines": 0,
+                    "embeddedTopLines": 1,
                     "embeddedBottomLines": 0,
                     "inputFormat": "yuv422",
                     "width": 1920,
                     "height": 1536,
                     "fps": 30.0,
-                    "isEmbeddedDataTypeEnabled": false
+                    "isEmbeddedDataTypeEnabled": true
                 }
             ],
             "isTriggerModeEnabled": true,
@@ -59,13 +59,13 @@
             "virtualChannels": [
                 {
                     "cfa": "uyvy",
-                    "embeddedTopLines": 0,
+                    "embeddedTopLines": 1,
                     "embeddedBottomLines": 0,
                     "inputFormat": "yuv422",
                     "width": 1920,
                     "height": 1536,
                     "fps": 30.0,
-                    "isEmbeddedDataTypeEnabled": false
+                    "isEmbeddedDataTypeEnabled": true
                 }
             ],
             "isTriggerModeEnabled": true,
@@ -265,13 +265,13 @@
                             "vcIdSrc": 0,
                             "vcIdDst": 0,
                             "cfa": "uyvy",
-                            "embeddedTopLines": 0,
+                            "embeddedTopLines": 1,
                             "embeddedBottomLines": 0,
                             "inputFormat": "yuv422",
                             "width": 1920,
                             "height": 1536,
                             "fps": 30.0,
-                            "isEmbeddedDataTypeEnabled": false
+                            "isEmbeddedDataTypeEnabled": true
                         }
                     ]
                 },
@@ -289,13 +289,13 @@
                             "vcIdSrc": 1,
                             "vcIdDst": 1,
                             "cfa": "uyvy",
-                            "embeddedTopLines": 0,
+                            "embeddedTopLines": 1,
                             "embeddedBottomLines": 0,
                             "inputFormat": "yuv422",
                             "width": 1920,
                             "height": 1536,
                             "fps": 30.0,
-                            "isEmbeddedDataTypeEnabled": false
+                            "isEmbeddedDataTypeEnabled": true
                         }
                     ]
                 }
@@ -335,13 +335,13 @@
                             "vcIdSrc": 0,
                             "vcIdDst": 0,
                             "cfa": "uyvy",
-                            "embeddedTopLines": 0,
+                            "embeddedTopLines": 1,
                             "embeddedBottomLines": 0,
                             "inputFormat": "yuv422",
                             "width": 1920,
                             "height": 1080,
                             "fps": 30.0,
-                            "isEmbeddedDataTypeEnabled": false
+                            "isEmbeddedDataTypeEnabled": true
                         }
                     ]
                 },
@@ -359,13 +359,13 @@
                             "vcIdSrc": 1,
                             "vcIdDst": 1,
                             "cfa": "uyvy",
-                            "embeddedTopLines": 0,
+                            "embeddedTopLines": 1,
                             "embeddedBottomLines": 0,
                             "inputFormat": "yuv422",
                             "width": 1920,
                             "height": 1080,
                             "fps": 30.0,
-                            "isEmbeddedDataTypeEnabled": false
+                            "isEmbeddedDataTypeEnabled": true
                         }
                     ]
                 }

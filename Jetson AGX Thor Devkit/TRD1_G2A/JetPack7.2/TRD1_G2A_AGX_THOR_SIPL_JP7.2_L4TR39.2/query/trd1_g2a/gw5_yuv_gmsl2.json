@@ -1,0 +1,846 @@
+{
+    "deserializers": [
+        {
+            "name": "MAX96712_Fusa_nv_AB",
+            "description": "Maxim MAX96712 GMSL2 Deserializer - CSI-AB",
+            "i2cAddress": "0x29"
+        },
+        {
+            "name": "MAX96712_Fusa_nv_CD",
+            "description": "Maxim MAX96712 GMSL2 Deserializer - CSI-CD",
+            "i2cAddress": "0x2d"
+        }
+    ],
+    "serializers": [
+        {
+            "name": "MAX96717",
+            "description": "Maxim MAX96717 Serializer",
+            "i2cAddress": "0x40",
+            "useCDIv2API": true
+        }
+    ],
+    "imageSensors": [
+        {
+            "name": "GW5",
+            "description": "GW5 YUV 422 sensor (UYVY) with 1 top embedded-data line",
+            "i2cAddress": "0x6D",
+            "virtualChannels": [
+                {
+                    "cfa": "uyvy",
+                    "embeddedTopLines": 1,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "yuv422",
+                    "width": 1920,
+                    "height": 1080,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                },
+                {
+                    "cfa": "uyvy",
+                    "embeddedTopLines": 1,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "yuv422",
+                    "width": 1920,
+                    "height": 1200,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                },
+                {
+                    "cfa": "uyvy",
+                    "embeddedTopLines": 1,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "yuv422",
+                    "width": 2880,
+                    "height": 1860,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                },
+                {
+                    "cfa": "uyvy",
+                    "embeddedTopLines": 1,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "yuv422",
+                    "width": 2592,
+                    "height": 1944,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                },
+                {
+                    "cfa": "uyvy",
+                    "embeddedTopLines": 1,
+                    "embeddedBottomLines": 0,
+                    "inputFormat": "yuv422",
+                    "width": 3840,
+                    "height": 2160,
+                    "fps": 30.0,
+                    "isEmbeddedDataTypeEnabled": true
+                }
+            ],
+            "isTriggerModeEnabled": true,
+            "isTPGEnabled": false,
+            "useCDIv2API": true
+        }
+    ],
+    "platformTransportSettings": [
+        {
+            "name": "jetson-thor",
+            "description": "Thor - Jetson AGX Thor Devkit (p3834)",
+            "boardIdPrefix": "p3834",
+            "enableMasks": [
+                "0x0101",
+                "0x0101"
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-AB with external MAX96712",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "description": "GMSL CSI-CD with external MAX96712",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        }
+    ],
+    "cameraConfigs": [
+        {
+            "name": "GW5_YUV_8CH_1920x1080_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV 8 cameras (4x CSI-AB + 4x CSI-CD) 1920x1080 @ 30fps with TOP embedded data",
+            "cameraModules": [
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1080_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "GW5_YUV_8CH_1920x1200_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV 8 cameras (4x CSI-AB + 4x CSI-CD) 1920x1200 @ 30fps with TOP embedded data",
+            "cameraModules": [
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_1920x1200_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "GW5_YUV_8CH_2880x1860_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV 8 cameras (4x CSI-AB + 4x CSI-CD) 2880x1860 @ 30fps with TOP embedded data",
+            "cameraModules": [
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2880x1860_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "GW5_YUV_8CH_2592x1944_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV 8 cameras (4x CSI-AB + 4x CSI-CD) 2592x1944 @ 30fps with TOP embedded data",
+            "cameraModules": [
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_2592x1944_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "GW5_YUV_8CH_3840x2160_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV 8 cameras (4x CSI-AB + 4x CSI-CD) 3840x2160 @ 30fps with TOP embedded data",
+            "cameraModules": [
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 1
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 0,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 1,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 2,
+                    "transportIndex": 0
+                },
+                {
+                    "name": "GW5_YUV_3840x2160_30FPS",
+                    "linkIndex": 3,
+                    "transportIndex": 0
+                }
+            ],
+            "transportSettings": [
+                {
+                    "name": "transportSettings_jetson-thor_AB",
+                    "type": "GMSL",
+                    "csiPort": "csi-ab",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x29"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 2097154
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x28",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 12,
+                    "desI2CPort": 0,
+                    "groupInitProg": false
+                },
+                {
+                    "name": "transportSettings_jetson-thor_CD",
+                    "type": "GMSL",
+                    "csiPort": "csi-cd",
+                    "phyMode": "dphy",
+                    "desTxPort": 1,
+                    "deserInfo": {
+                        "name": "Max96712GmslDeserializer",
+                        "i2cAddress": "0x2d"
+                    },
+                    "powerControlInfo": {
+                        "deserializerInfo": {
+                            "name": "TegraDeserPowerDriver",
+                            "gpioPinIndex": 6815746
+                        },
+                        "moduleInfo": {
+                            "name": "MAX20087",
+                            "i2cAddress": "0x29",
+                            "linkMask": "0x0f"
+                        }
+                    },
+                    "i2cDevice": 9,
+                    "desI2CPort": 0,
+                    "groupInitProg": true
+                }
+            ]
+        },
+        {
+            "name": "GW5_YUV_1920x1080_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV sensor (UYVY) 1920x1080 @ 30fps with 1 top embedded-data line",
+            "moduleDriverName": "SGX_YUV_GMSL2",
+            "serInfo": {
+                "name": "MAX96717",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_6GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "GW5",
+                    "description": "GW5 YUV Sensor (UYVY 1920x1080 @ 30fps) with TOP embedded data",
+                    "i2cAddress": "0x6D",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "uyvy",
+                            "embeddedTopLines": 1,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "yuv422",
+                            "width": 1920,
+                            "height": 1080,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x51"
+            }
+        },
+        {
+            "name": "GW5_YUV_1920x1200_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV sensor (UYVY) 1920x1200 @ 30fps with 1 top embedded-data line",
+            "moduleDriverName": "SGX_YUV_GMSL2",
+            "serInfo": {
+                "name": "MAX96717",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_6GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "GW5",
+                    "description": "GW5 YUV Sensor (UYVY 1920x1200 @ 30fps) with TOP embedded data",
+                    "i2cAddress": "0x1A",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "uyvy",
+                            "embeddedTopLines": 1,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "yuv422",
+                            "width": 1920,
+                            "height": 1200,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x51"
+            }
+        },
+        {
+            "name": "GW5_YUV_2880x1860_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV sensor (UYVY) 2880x1860 @ 30fps with 1 top embedded-data line",
+            "moduleDriverName": "SGX_YUV_GMSL2",
+            "serInfo": {
+                "name": "MAX96717",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_6GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "GW5",
+                    "description": "GW5 YUV Sensor (UYVY 2880x1860 @ 30fps) with TOP embedded data",
+                    "i2cAddress": "0x6D",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "uyvy",
+                            "embeddedTopLines": 1,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "yuv422",
+                            "width": 2880,
+                            "height": 1860,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x51"
+            }
+        },
+        {
+            "name": "GW5_YUV_2592x1944_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV sensor (UYVY) 2592x1944 @ 30fps with 1 top embedded-data line",
+            "moduleDriverName": "SGX_YUV_GMSL2",
+            "serInfo": {
+                "name": "MAX96717",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_6GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "GW5",
+                    "description": "GW5 YUV Sensor (UYVY 2592x1944 @ 30fps) with TOP embedded data",
+                    "i2cAddress": "0x6D",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "uyvy",
+                            "embeddedTopLines": 1,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "yuv422",
+                            "width": 2592,
+                            "height": 1944,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x51"
+            }
+        },
+        {
+            "name": "GW5_YUV_3840x2160_30FPS",
+            "type": "GMSL",
+            "description": "GW5 YUV sensor (UYVY) 3840x2160 @ 30fps with 1 top embedded-data line",
+            "moduleDriverName": "SGX_YUV_GMSL2",
+            "serInfo": {
+                "name": "MAX96717",
+                "i2cAddress": "0x40"
+            },
+            "linkMode": "LINK_MODE_GMSL2_6GBPS",
+            "fsyncMode": "osc_manual",
+            "mipiSettings": {
+                "dphyRate": 2500000,
+                "phyMode": "dphy"
+            },
+            "sensorInfo": [
+                {
+                    "name": "GW5",
+                    "description": "GW5 YUV Sensor (UYVY 3840x2160 @ 30fps) with TOP embedded data",
+                    "i2cAddress": "0x6D",
+                    "numContext": 1,
+                    "virtualChannels": [
+                        {
+                            "cfa": "uyvy",
+                            "embeddedTopLines": 1,
+                            "embeddedBottomLines": 0,
+                            "inputFormat": "yuv422",
+                            "width": 3840,
+                            "height": 2160,
+                            "fps": 30.0,
+                            "isEmbeddedDataTypeEnabled": true
+                        }
+                    ]
+                }
+            ],
+            "eepromInfo": {
+                "name": "BR24H128",
+                "i2cAddress": "0x51"
+            }
+        }
+    ]
+}

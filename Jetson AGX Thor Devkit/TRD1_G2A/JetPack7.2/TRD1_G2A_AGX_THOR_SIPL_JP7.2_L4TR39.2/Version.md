@@ -1,3 +1,15 @@
+###### 20261222 ######
+
+1. Added embedded data (EMB) support for ISX028C camera modules.
+2. Added the SGX-SIPL-JSON-SET.py script for interactively generating JSON configurations, including mixed camera module configurations.
+
+###### 20261204 ######
+
+1. Added embedded data (EMB) support for SG3-ISX031C-GMSL2 camera modules, including the 3G variants (SG3-ISX031C-GMSL2F, SG3S11AFxK).
+2. Added embedded data (EMB) support for GW5 camera modules, with dedicated configurations for 1920×1080, 1920×1200, 2880×1860, 2592×1944 and 3840×2160.
+3. Added embedded data (EMB) support for S36 camera modules.
+4. YUV preview now hides the embedded data line, so the displayed image keeps its nominal resolution.
+
 ###### 20261203 ######
 
 1. Added support for OMSBDAAN-AA * 6 camera modules.
